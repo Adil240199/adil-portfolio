@@ -405,7 +405,7 @@ export default function Home() {
         </section>
 
         {/* E — TECHNOLOGY */}
-        <section id="tech" className="border-t border-white/[0.06] bg-night/60 py-16 sm:py-20 lg:py-24" aria-labelledby="tech-heading">
+        <section id="tech" className="scroll-mt-24 border-t border-white/[0.06] bg-night/60 py-16 sm:py-20 lg:py-24" aria-labelledby="tech-heading">
           <div className="mx-auto max-w-shell px-5 md:px-8">
             <Reveal variant="clip"><Eyebrow>The Stack</Eyebrow>
             <h2 id="tech-heading" className="mt-4 font-display text-3xl font-extrabold sm:text-4xl md:text-5xl">
@@ -416,7 +416,7 @@ export default function Home() {
                 <Reveal key={g.group} delay={gi * 0.07} variant="scale">
                   <div className="glass group rounded-[1.75rem] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50">
                     <h3 className="font-display text-lg font-bold text-gold">{g.group}</h3>
-                    <ul className="mt-4 space-y-2">{g.items.map((t) => <li key={t} className="text-paper/85 transition hover:text-white hover:translate-x-1 inline-block">{t}</li>)}</ul>
+                    <ul className="mt-4 flex flex-col gap-2">{g.items.map((t) => <li key={t} className="text-paper/85 transition hover:text-white hover:translate-x-1">{t}</li>)}</ul>
                   </div>
                 </Reveal>
               ))}
