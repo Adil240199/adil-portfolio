@@ -6,8 +6,7 @@ import AutomationDiagram from "../components/AutomationDiagram";
 
 const EMAIL = "adik.muhametov@gmail.com";
 const GITHUB = "https://github.com/Adil240199";
-/* EDITABLE: LinkedIn URL unknown — replace the placeholder below when available. */
-const LINKEDIN = "#contact"; // TODO: replace with real LinkedIn profile URL
+const LINKEDIN = "https://www.linkedin.com/in/adilzhan-mukhametov-893a842b1/";
 
 const SERVICES = [
   { n: "01", title: "AI Business Automation", text: "Automating repetitive business processes and customer communication — so the work happens even when you are busy.", points: ["Customer questions, answered", "Bookings without manual work", "Routine tasks, handled"], tone: "bg-ink text-paper" },
@@ -263,9 +262,8 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a href={`mailto:${EMAIL}`} className="rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:brightness-95">Email — {EMAIL}</a>
                 <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white hover:bg-white hover:text-ink">GitHub ↗</a>
-                <a href={LINKEDIN} className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white hover:bg-white hover:text-ink">LinkedIn ↗</a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white hover:bg-white hover:text-ink">LinkedIn ↗</a>
               </div>
-              <p className="mt-5 text-xs text-paper/50">LinkedIn link is a placeholder — add the real profile URL in app/page.tsx (LINKEDIN).</p>
             </div>
           </Reveal>
         </section>
