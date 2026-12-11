@@ -12,17 +12,18 @@ import Marquee from "../components/Marquee";
 const EMAIL = "adik.muhametov@gmail.com";
 const GITHUB = "https://github.com/Adil240199";
 const LINKEDIN = "https://www.linkedin.com/in/adilzhan-mukhametov-893a842b1/";
+const THREADS = "https://www.threads.net/@adik_mukhametov";
 
 const SERVICES = [
   { n: "01", icon: "bolt", title: "AI Business Automation", text: "Automating repetitive business processes and customer communication — so the work happens even when you are busy.", points: ["Customer questions, answered", "Bookings without manual work", "Routine tasks, handled"], tone: "bg-ink text-paper" },
   { n: "02", icon: "link", title: "AI Integrations", text: "Connecting AI models, APIs, CRM systems, messaging platforms and the tools a business already uses.", points: ["AI models & APIs", "CRM & messaging platforms", "Existing tools, connected"], tone: "bg-deepblue text-white" },
-  { n: "03", icon: "code", title: "Custom Web Development", text: "Building modern web applications, dashboards and digital platforms — practical products, not templates.", points: ["Web apps & dashboards", "Clean, maintainable code", "Built to grow with the business"], tone: "bg-white text-ink border border-ink/10" },
+  { n: "03", icon: "code", title: "Custom Web Development", text: "Building modern web applications, dashboards and digital platforms — practical products, not templates.", points: ["Web apps & dashboards", "Multilingual & SEO-ready", "Clean, maintainable code", "Built to grow with the business"], tone: "bg-white text-ink border border-ink/10" },
 ] as const;
 
 const PROJECTS = [
   {
     id: "01", name: "AI Business Assistant", tag: "AI customer communication",
-    desc: "A demo AI assistant for barbershops. It answers questions about services and prices, opening hours and location — and books appointments. An example of AI-powered customer communication and business automation.",
+    desc: "An AI administrator for small and micro businesses — shown here with a barbershop example. It answers questions about services and prices, opening hours and location, books appointments, and takes everyday admin work off the team: bookings, requests and routine tasks. An example of AI-powered customer communication and business automation.",
     tech: ["AI assistant", "Booking flow", "Messaging channels"],
     demo: "https://ai-admin-validation.onrender.com/demo", demoLabel: "Live Demo",
     demoNote: "Demo runs on a free tier and may take a moment to wake up.",
@@ -32,7 +33,7 @@ const PROJECTS = [
   },
   {
     id: "02", name: "School English LMS", tag: "Learning platform",
-    desc: "A learning management system for an online English school — lessons, scheduling and a personalised learning experience. Stack and details are editable in the source.",
+    desc: "A learning management system for an online English school — lessons, scheduling and a personalised learning experience. It grew from a learning project into a working product.",
     tech: ["React.js", "Node.js", "MongoDB"],
     demo: "https://school-raymea.vercel.app/", demoLabel: "Live Site",
     demoNote: null as string | null,
@@ -45,6 +46,16 @@ const PROJECTS = [
     desc: "A custom CRM solution built with Django and Next.js. [Editable placeholder — add a short description, scope and links when ready. No features or results are claimed here.]",
     tech: ["Django", "Next.js"],
     demo: null as string | null, demoLabel: "Live Demo",
+    demoNote: null as string | null,
+    github: null as string | null,
+    image: null as string | null,
+    imageAlt: "",
+  },
+  {
+    id: "04", name: "Kancelaria Hasso", tag: "Law firm website",
+    desc: "Website for a law firm. My role: UI/UX, page structure and the visual part of the interface.",
+    tech: ["UI/UX", "Page structure", "Visual design"],
+    demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
     demoNote: null as string | null,
     github: null as string | null,
     image: null as string | null,
@@ -223,6 +234,18 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          {/* Website audit — compact offer */}
+          <Reveal delay={0.1} className="mt-6">
+            <div className="flex flex-col gap-4 rounded-3xl bg-ink p-7 text-paper sm:flex-row sm:items-center sm:justify-between md:p-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Website Audit</p>
+                <h3 className="mt-2 font-display text-2xl font-bold leading-snug">Is your website losing enquiries?</h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/75">I check speed, the mobile version and the path to an enquiry — find what stops people contacting you, and fix it.</p>
+              </div>
+              <Magnetic><a href="#contact" className="inline-block shrink-0 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition hover:brightness-95">Request an Audit</a></Magnetic>
+            </div>
+          </Reveal>
         </section>
 
         {/* C — PROJECTS */}
@@ -343,6 +366,7 @@ export default function Home() {
               <p className="max-w-2xl text-xl leading-relaxed">
                 <KineticText text="I'm a developer focused on building practical digital products and AI-powered business solutions — automations and integrations that save time, answer customers and make everyday work simpler." highlight="practical" delay={0.1} />
               </p>
+              <p className="mt-4 max-w-2xl leading-relaxed text-slate">I work directly with clients and build individual solutions — no template approaches. From design and frontend through backend to deployment, and after launch: technical support, bug fixes and further development. The cost is lower than at large outsourcing companies.</p>
               <p className="mt-4 max-w-2xl leading-relaxed text-slate">Less, but better: one clear solution, built well, instead of many half-finished features.</p>
             </Reveal>
           </div>
@@ -360,6 +384,7 @@ export default function Home() {
                 <Magnetic><a href={`mailto:${EMAIL}`} className="inline-block rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:brightness-95">Email — {EMAIL}</a></Magnetic>
                 <Magnetic><a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white hover:text-ink">GitHub ↗</a></Magnetic>
                 <Magnetic><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white hover:text-ink">LinkedIn ↗</a></Magnetic>
+                <Magnetic><a href={THREADS} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white hover:text-ink">Threads ↗</a></Magnetic>
               </div>
             </div>
           </Reveal>
