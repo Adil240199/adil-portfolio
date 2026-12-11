@@ -104,8 +104,8 @@ function ServiceIcon({ kind }: { kind: "bolt" | "link" | "code" }) {
 
 function Eyebrow({ children }: { children: string }) {
   return (
-    <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-pink">
-      <span className="h-[2px] w-8 rounded-full bg-pink" aria-hidden="true" />
+    <p className="flex items-center gap-3 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.16em] text-pink sm:text-xs sm:tracking-[0.22em]">
+      <span className="h-[2px] w-8 shrink-0 rounded-full bg-pink" aria-hidden="true" />
       {children}
     </p>
   );
@@ -120,6 +120,15 @@ export default function Home() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.3]);
   const [activeStep, setActiveStep] = useState(0);
   const [activeSection, setActiveSection] = useState("top");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Mobile menu: close on Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   // Scroll-driven process timeline: the fill line and active step follow the scroll.
   const { scrollYProgress: processProgress } = useScroll({ target: processRef, offset: ["start 0.8", "end 0.55"] });
@@ -147,7 +156,7 @@ export default function Home() {
       {/* Header — dark pill nav (reference) */}
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-ink/85 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-shell items-center justify-between gap-4 px-5 py-3.5 md:px-8" aria-label="Main navigation">
-          <a href="#top" className="flex items-center gap-2.5 font-display text-xl font-black tracking-tight">
+          <a href="#top" className="flex min-h-[44px] items-center gap-2.5 font-display text-xl font-black tracking-tight">
             <svg viewBox="0 0 24 24" className="h-6 w-6 text-paper" fill="currentColor" aria-hidden="true"><path d="M12 3 22 20h-4.6L12 9.8 6.6 20H2L12 3Z" /><path d="M12 15.5 15.5 20h-7L12 15.5Z" fill="#EDB35B" /></svg>
             ADIL
           </a>
@@ -165,9 +174,42 @@ export default function Home() {
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" aria-hidden="true" />
               Available for projects
             </span>
-            <Magnetic><a href="#contact" className="inline-block rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-pink hover:text-ink">Let&apos;s Talk ↗</a></Magnetic>
+            <Magnetic className="hidden lg:inline-block"><a href="#contact" className="inline-block min-h-[44px] rounded-full bg-white px-5 py-2.5 text-sm font-bold leading-[24px] text-ink transition hover:bg-pink hover:text-ink">Let&apos;s Talk ↗</a></Magnetic>
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-paper transition hover:bg-white/10 lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? (
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              )}
+            </button>
           </div>
         </nav>
+        {menuOpen && (
+          <div id="mobile-menu" className="border-t border-white/[0.07] bg-ink/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden">
+            <ul className="divide-y divide-white/[0.06]">
+              {NAV.map(({ id, label }) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={() => setMenuOpen(false)} className={`flex min-h-[48px] items-center justify-between py-3 text-base font-semibold ${activeSection === id ? "text-paper" : "text-slate"}`}>
+                    {label}
+                    <span aria-hidden="true" className="text-gold">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="#contact" onClick={() => setMenuOpen(false)} className="mt-4 flex min-h-[48px] w-full items-center justify-center rounded-full bg-white px-6 py-3 font-bold text-ink transition hover:bg-pink">Let&apos;s Talk ↗</a>
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-paper/85">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" aria-hidden="true" />
+              Available for projects
+            </p>
+          </div>
+        )}
       </header>
 
       {/* A — HERO */}
@@ -177,18 +219,18 @@ export default function Home() {
           <div className="pointer-events-none absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full bg-violet/25 blur-[120px]" aria-hidden="true" />
           <div className="pointer-events-none absolute -left-40 top-64 h-96 w-96 rounded-full bg-pink/10 blur-[110px]" aria-hidden="true" />
           <div className="pointer-events-none absolute right-1/3 top-0 h-64 w-64 rounded-full bg-deepblue/30 blur-[100px]" aria-hidden="true" />
-          <motion.div style={{ y: heroY, opacity: reduce ? 1 : heroOpacity }} className="relative mx-auto grid max-w-shell gap-12 px-5 pb-20 pt-12 md:px-8 lg:grid-cols-12 lg:items-center lg:pt-16">
-            <div className="lg:col-span-6">
+          <motion.div style={{ y: heroY, opacity: reduce ? 1 : heroOpacity }} className="relative mx-auto grid max-w-shell gap-10 px-5 pb-16 pt-10 sm:gap-12 md:px-8 lg:grid-cols-12 lg:items-center lg:pb-20 lg:pt-16">
+            <div className="min-w-0 lg:col-span-6">
               <Eyebrow>AI Automation &amp; Full-Stack Development</Eyebrow>
-              <h1 id="hero-heading" className="mt-6 font-display text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.3rem]">
+              <h1 id="hero-heading" className="mt-6 font-display text-[clamp(2.35rem,10.5vw,2.9rem)] font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.3rem]">
                 <KineticText text="Turning ideas into intelligent digital solutions." highlight="intelligent" gradientHighlight delay={0.4} />
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
                 I build AI-powered automations, smart integrations and digital products that help businesses work smarter.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Magnetic><a href="#projects" className="inline-block rounded-full bg-white px-6 py-3.5 font-bold text-ink transition hover:bg-pink">Explore Projects ↗</a></Magnetic>
-                <Magnetic><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-paper transition hover:border-white hover:bg-white/10">Let&apos;s Work Together <span aria-hidden="true">💬</span></a></Magnetic>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Magnetic className="w-full sm:w-auto"><a href="#projects" className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-center font-bold text-ink transition hover:bg-pink sm:w-auto">Explore Projects ↗</a></Magnetic>
+                <Magnetic className="w-full sm:w-auto"><a href="#contact" className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-center font-semibold text-paper transition hover:border-white hover:bg-white/10 sm:w-auto">Let&apos;s Work Together <span aria-hidden="true">💬</span></a></Magnetic>
               </div>
               <div className="mt-10 flex items-center gap-4">
                 <div className="flex -space-x-3">
@@ -206,7 +248,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <HeroVisual />
             </div>
           </motion.div>
@@ -216,7 +258,7 @@ export default function Home() {
         <Marquee />
 
         {/* B — WHAT I DO */}
-        <section id="services" className="mx-auto max-w-shell scroll-mt-24 px-5 py-24 md:px-8" aria-labelledby="services-heading">
+        <section id="services" className="mx-auto max-w-shell scroll-mt-24 px-5 py-16 sm:py-20 md:px-8 lg:py-24" aria-labelledby="services-heading">
           <Reveal><Eyebrow>What I Do</Eyebrow>
           <h2 id="services-heading" className="mt-4 max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
             <KineticText text="Practical automation, not technology for its own sake." highlight="automation" />
@@ -249,13 +291,13 @@ export default function Home() {
                 <h3 className="mt-2 font-display text-2xl font-bold leading-snug">Is your website losing enquiries?</h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate">I check speed, the mobile version and the path to an enquiry — find what stops people contacting you, and fix it.</p>
               </div>
-              <Magnetic><a href="#contact" className="inline-block shrink-0 rounded-full bg-gold px-6 py-3 text-sm font-bold text-ink transition hover:brightness-110">Request an Audit</a></Magnetic>
+              <Magnetic className="w-full sm:w-auto"><a href="#contact" className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-gold px-6 py-3 text-center text-sm font-bold text-ink transition hover:brightness-110 sm:inline-flex sm:w-auto">Request an Audit</a></Magnetic>
             </div>
           </Reveal>
         </section>
 
         {/* C — PROJECTS */}
-        <section id="projects" className="scroll-mt-24 border-t border-white/[0.06] bg-night/60 py-24" aria-labelledby="projects-heading">
+        <section id="projects" className="scroll-mt-24 border-t border-white/[0.06] bg-night/60 py-16 sm:py-20 lg:py-24" aria-labelledby="projects-heading">
           <div className="mx-auto max-w-shell px-5 md:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal variant="clip"><Eyebrow>Selected Projects</Eyebrow>
@@ -290,8 +332,8 @@ export default function Home() {
                       {p.tech.map((t) => <li key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-paper/80 transition hover:border-white/40 hover:text-paper">{t}</li>)}
                     </ul>
                     <div className="mt-5 flex flex-wrap items-center gap-3">
-                      {p.demo ? <a href={p.demo} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-pink">{p.demoLabel} <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">↗</span></a> : <span className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-slate">Live link — to be added</span>}
-                      {p.details && <a href={p.details} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-white hover:bg-white/10">Details <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span></a>}
+                      {p.demo ? <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-pink">{p.demoLabel} <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">↗</span></a> : <span className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-slate">Live link — to be added</span>}
+                      {p.details && <a href={p.details} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-paper transition hover:border-white hover:bg-white/10">Details <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span></a>}
                     </div>
                     {p.demoNote && <p className="mt-3 text-xs text-slate">{p.demoNote}</p>}
                   </article>
@@ -323,7 +365,7 @@ export default function Home() {
         </section>
 
         {/* D — HOW I WORK: scroll-driven timeline */}
-        <section id="process" className="mx-auto max-w-shell scroll-mt-24 px-5 py-24 md:px-8" aria-labelledby="process-heading">
+        <section id="process" className="mx-auto max-w-shell scroll-mt-24 px-5 py-16 sm:py-20 md:px-8 lg:py-24" aria-labelledby="process-heading">
           <Reveal><Eyebrow>How I Work</Eyebrow>
           <h2 id="process-heading" className="mt-4 font-display text-3xl font-extrabold sm:text-4xl md:text-5xl">
             <KineticText text="Four steps. No mystery." highlight="steps" />
@@ -347,7 +389,7 @@ export default function Home() {
               ))}
             </ol>
             <div className="lg:col-span-7">
-              <div className="glass relative h-full min-h-[16rem] overflow-hidden rounded-[1.75rem] p-8 md:p-10">
+              <div className="glass relative h-full min-h-[16rem] overflow-hidden rounded-[1.75rem] p-6 sm:p-8 md:p-10">
                 <div className="absolute left-0 top-0 h-1 bg-gradient-to-r from-pink to-violet transition-all duration-500" style={{ width: `${((activeStep + 1) / STEPS.length) * 100}%` }} aria-hidden="true" />
                 <AnimatePresence mode="wait">
                   <motion.div key={activeStep} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
@@ -363,7 +405,7 @@ export default function Home() {
         </section>
 
         {/* E — TECHNOLOGY */}
-        <section id="tech" className="border-t border-white/[0.06] bg-night/60 py-24" aria-labelledby="tech-heading">
+        <section id="tech" className="border-t border-white/[0.06] bg-night/60 py-16 sm:py-20 lg:py-24" aria-labelledby="tech-heading">
           <div className="mx-auto max-w-shell px-5 md:px-8">
             <Reveal variant="clip"><Eyebrow>The Stack</Eyebrow>
             <h2 id="tech-heading" className="mt-4 font-display text-3xl font-extrabold sm:text-4xl md:text-5xl">
@@ -383,12 +425,12 @@ export default function Home() {
         </section>
 
         {/* F — ABOUT */}
-        <section id="about" className="mx-auto max-w-shell scroll-mt-24 px-5 py-24 md:px-8" aria-labelledby="about-heading">
+        <section id="about" className="mx-auto max-w-shell scroll-mt-24 px-5 py-16 sm:py-20 md:px-8 lg:py-24" aria-labelledby="about-heading">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-5">
               <div className="overflow-hidden rounded-[1.75rem] border border-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/adil-portfolio/about-work.webp" alt="Adil at work: the School English LMS open on a laptop next to its code." loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+                <img src="/adil-portfolio/about-work.webp" alt="Adil at work: the School English LMS open on a laptop next to its code." loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03] sm:aspect-[4/5]" />
               </div>
             </Reveal>
             <div className="lg:col-span-7">
@@ -410,19 +452,19 @@ export default function Home() {
         </section>
 
         {/* G — CONTACT */}
-        <section id="contact" className="mx-auto max-w-shell scroll-mt-24 px-5 pb-24 md:px-8" aria-labelledby="contact-heading">
+        <section id="contact" className="mx-auto max-w-shell scroll-mt-24 px-5 pb-16 sm:pb-20 md:px-8 lg:pb-24" aria-labelledby="contact-heading">
           <Reveal variant="clip">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#1B2340] via-[#241B3A] to-ink px-7 py-16 text-center md:px-12">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#1B2340] via-[#241B3A] to-ink px-5 py-12 text-center sm:px-7 sm:py-16 md:px-12">
               <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-violet/25 blur-[90px]" aria-hidden="true" />
               <h2 id="contact-heading" className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
                 <KineticText text="Have a process worth automating?" highlight="automating" gradientHighlight />
               </h2>
               <p className="relative mx-auto mt-4 max-w-xl text-lg text-slate">Let&apos;s turn it into a smarter digital solution.</p>
-              <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-                <Magnetic><a href={`mailto:${EMAIL}`} className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-ink transition hover:brightness-110">Email — {EMAIL}</a></Magnetic>
-                <Magnetic><a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/25 px-6 py-3 font-semibold text-paper transition hover:bg-white hover:text-ink">GitHub ↗</a></Magnetic>
-                <Magnetic><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/25 px-6 py-3 font-semibold text-paper transition hover:bg-white hover:text-ink">LinkedIn ↗</a></Magnetic>
-                <Magnetic><a href={THREADS} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-white/25 px-6 py-3 font-semibold text-paper transition hover:bg-white hover:text-ink">Threads ↗</a></Magnetic>
+              <div className="relative mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Magnetic className="w-full sm:w-auto"><a href={`mailto:${EMAIL}`} className="flex min-h-[52px] w-full items-center justify-center break-all rounded-full bg-gold px-6 py-3 text-center text-sm font-bold text-ink transition hover:brightness-110 sm:w-auto sm:text-base">Email — {EMAIL}</a></Magnetic>
+                <Magnetic className="w-full sm:w-auto"><a href={GITHUB} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">GitHub ↗</a></Magnetic>
+                <Magnetic className="w-full sm:w-auto"><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">LinkedIn ↗</a></Magnetic>
+                <Magnetic className="w-full sm:w-auto"><a href={THREADS} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">Threads ↗</a></Magnetic>
               </div>
             </div>
           </Reveal>
@@ -433,7 +475,7 @@ export default function Home() {
         <Reveal>
           <div className="mx-auto flex max-w-shell flex-wrap items-center justify-between gap-3 px-5 text-sm text-slate md:px-8">
             <span>© 2026 ADIL — AI Automation &amp; Full-Stack Development</span>
-            <a href="#top" className="group font-semibold text-paper transition hover:text-lav">Back to top <span className="inline-block transition-transform duration-300 group-hover:-translate-y-1">↑</span></a>
+            <a href="#top" className="group inline-flex min-h-[44px] items-center font-semibold text-paper transition hover:text-lav">Back to top <span className="inline-block transition-transform duration-300 group-hover:-translate-y-1">↑</span></a>
           </div>
         </Reveal>
       </footer>

@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root { color-scheme: dark; }
-html { scroll-behavior: smooth; }
-body { background: #0A0D1A; color: #F4F6FB; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { background: #0A0D1A; color: #F4F6FB; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(167, 139, 250, 0.25); }
 ::selection { background: #EDB35B; color: #0A0D1A; }
 :focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; border-radius: 4px; }
 

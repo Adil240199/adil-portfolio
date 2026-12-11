@@ -21,12 +21,11 @@ export default function Magnetic({ children, strength = 0.35, className }: { chi
   return (
     <motion.div
       ref={ref}
-      className={className}
+      className={className ? `inline-block ${className}` : "inline-block"}
       onMouseMove={onMove}
       onMouseLeave={() => setPos({ x: 0, y: 0 })}
       animate={{ x: pos.x, y: pos.y }}
       transition={{ type: "spring", stiffness: 180, damping: 14, mass: 0.4 }}
-      style={{ display: "inline-block" }}
     >
       {children}
     </motion.div>

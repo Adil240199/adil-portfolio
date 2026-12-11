@@ -22,17 +22,17 @@ function Chip({ icon, title, text, className, delay }: {
   };
   return (
     <div
-      className={`glass absolute z-20 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] animate-float ${className}`}
+      className={`glass absolute z-20 flex max-w-[240px] items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] animate-float sm:max-w-none sm:gap-3 sm:px-4 sm:py-3 ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-lav">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-lav sm:h-10 sm:w-10">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {paths[icon]}
         </svg>
       </span>
-      <span>
-        <span className="block text-sm font-bold leading-tight text-paper">{title}</span>
-        <span className="block text-xs leading-snug text-slate">{text}</span>
+      <span className="min-w-0">
+        <span className="block text-[13px] font-bold leading-tight text-paper sm:text-sm">{title}</span>
+        <span className="block text-[11px] leading-snug text-slate sm:text-xs">{text}</span>
       </span>
     </div>
   );
@@ -101,9 +101,9 @@ export default function HeroVisual() {
 
       {/* Floating glass chips */}
       <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.7, ease: [0.22, 1, 0.36, 1] }} className="contents">
-        <Chip icon="bolt" title="AI Automation" text="Save time & reduce manual work" className="-left-2 top-6 sm:left-0" delay="0.6s" />
-        <Chip icon="layers" title="Integrations" text="Connect tools, processes and data" className="-right-1 top-[42%] sm:right-0" delay="1.8s" />
-        <Chip icon="code" title="Web Development" text="Custom digital products" className="bottom-2 left-2 sm:left-6" delay="1.1s" />
+        <Chip icon="bolt" title="AI Automation" text="Save time & reduce manual work" className="left-0 top-2 sm:left-0 sm:top-6" delay="0.6s" />
+        <Chip icon="layers" title="Integrations" text="Connect tools, processes and data" className="right-0 top-[40%] sm:right-0 sm:top-[42%]" delay="1.8s" />
+        <Chip icon="code" title="Web Development" text="Custom digital products" className="bottom-0 left-1 sm:bottom-2 sm:left-6" delay="1.1s" />
       </motion.div>
     </div>
   );
