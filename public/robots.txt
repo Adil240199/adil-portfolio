@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adil240199.github.io/adil-portfolio/sitemap.xml
