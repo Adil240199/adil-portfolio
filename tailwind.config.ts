@@ -4,19 +4,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#16233A",
-        navy: "#1F2A3A",
-        paper: "#F7F5F0",
-        mist: "#EEF1F4",
-        slate: "#6B7787",
+        // Dark cinematic theme (reference): near-black navy page, white text.
+        ink: "#0A0D1A",
+        night: "#0E1226",
+        surface: "#141A2E",
+        card: "#181F38",
+        paper: "#F4F6FB",
+        mist: "#121829",
+        slate: "#98A2B8",
         gold: "#EDB35B",
         deepblue: "#0B5777",
+        pink: "#F0A6D8",
+        lav: "#C9A7F5",
+        violet: "#A78BFA",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         display: ["\"Archivo\"", "Inter", "system-ui", "sans-serif"],
       },
-      maxWidth: { shell: "76rem" },
+      maxWidth: { shell: "80rem" },
     },
   },
   plugins: [],
