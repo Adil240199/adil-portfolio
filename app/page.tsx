@@ -51,7 +51,23 @@ const PROJECTS = [
     imagePos: "object-top",
   },
   {
-    id: "03", name: "School English LMS", tag: "Education / LMS", tagTone: "bg-sky-400/20 text-sky-300",
+    id: "03", name: "On the Line — Voice Operator", tag: "Voice AI", tagTone: "bg-fuchsia-400/20 text-fuchsia-300",
+    desc: "A voice operator for a small delivery business: when the line is busy or the team has gone home, it answers the call, takes the order and passes it to the manager. Try the demo call yourself in the browser.",
+    tech: ["Missed-call handling", "Order taking", "After-hours cover"],
+    demo: "https://adil240199.github.io/voice-operator-demo/", demoLabel: "Live Demo",
+    demoNote: "Browser simulation with made-up data — no real phone line is connected.",
+    details: "https://github.com/Adil240199/voice-operator-demo",
+    image: "/adil-portfolio/voice-operator.webp",
+    images: [
+      { src: "/adil-portfolio/voice-operator.webp", alt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team." },
+      { src: "/adil-portfolio/voice-operator-2.webp", alt: "Demo call in progress: the operator reads the order back and asks the caller to confirm it." },
+      { src: "/adil-portfolio/voice-operator-3.webp", alt: "Order collected and ready to send to the manager for a final check." },
+    ] as ProjectImage[] | null,
+    imageAlt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team.",
+    imagePos: "object-top",
+  },
+  {
+    id: "04", name: "School English LMS", tag: "Education / LMS", tagTone: "bg-sky-400/20 text-sky-300",
     desc: "A learning management system for an online English school — lessons, scheduling and a personalised learning experience. It grew from a learning project into a working product.",
     tech: ["React.js", "Node.js", "MongoDB"],
     demo: "https://school-raymea.vercel.app/", demoLabel: "Live Site",
@@ -63,7 +79,7 @@ const PROJECTS = [
     imagePos: "object-center",
   },
   {
-    id: "04", name: "CRM Platform", tag: "CRM", tagTone: "bg-pink/20 text-pink",
+    id: "05", name: "CRM Platform", tag: "CRM", tagTone: "bg-pink/20 text-pink",
     desc: "A custom CRM solution built with Django and Next.js. [Editable placeholder — add a short description, scope and links when ready. No features or results are claimed here.]",
     tech: ["Django", "Next.js"],
     demo: null as string | null, demoLabel: "Live Demo",
@@ -75,7 +91,7 @@ const PROJECTS = [
     imagePos: "object-center",
   },
   {
-    id: "05", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
+    id: "06", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
     desc: "Website for a law firm. My role: UI/UX, page structure and the visual part of the interface.",
     tech: ["UI/UX", "Page structure", "Visual design"],
     demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
@@ -357,17 +373,6 @@ export default function Home() {
                   </article>
                 </Reveal>
               ))}
-              {/* Grid fillers — real calls to action, no invented content */}
-              <Reveal delay={0.14} variant="scale" className="h-full">
-                <a href="#contact" className="glass group flex h-full min-h-[22rem] flex-col justify-between rounded-[1.75rem] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50">
-                  <span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold self-start">Your project</span>
-                  <span>
-                    <span className="block font-display text-2xl font-bold leading-snug">Have a process worth automating?</span>
-                    <span className="mt-2 block text-sm leading-relaxed text-slate">Tell me what eats your team&apos;s time — I&apos;ll tell you honestly whether it can be automated.</span>
-                  </span>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold">Let&apos;s talk <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span></span>
-                </a>
-              </Reveal>
             </div>
           </div>
         </section>
