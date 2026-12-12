@@ -8,6 +8,7 @@ import CursorGlow from "../components/CursorGlow";
 import Magnetic from "../components/Magnetic";
 import KineticText from "../components/KineticText";
 import Marquee from "../components/Marquee";
+import ProjectVisual, { type ProjectImage } from "../components/ProjectVisual";
 
 const EMAIL = "adik.muhametov@gmail.com";
 const GITHUB = "https://github.com/Adil240199";
@@ -29,39 +30,59 @@ const PROJECTS = [
     demoNote: "Demo runs on a free tier and may take a moment to wake up.",
     details: "https://www.threads.com/@adik_mukhametov/post/DguVg9QCB2j",
     image: "/adil-portfolio/ai-admin-demo.webp",
+    images: null as ProjectImage[] | null,
     imageAlt: "Real screenshot of the AI Business Assistant demo: it answers questions while the team cuts hair.",
     imagePos: "object-top",
   },
   {
-    id: "02", name: "School English LMS", tag: "Education / LMS", tagTone: "bg-sky-400/20 text-sky-300",
+    id: "02", name: "Sales Call Review", tag: "Sales Analytics", tagTone: "bg-emerald-400/20 text-emerald-300",
+    desc: "Every sales call is transcribed and checked against the sales script, with the reason for each refusal identified. In the evening the head of sales gets a short report: where deals were lost today, the weak script stages, and how each manager performed.",
+    tech: ["Call transcripts", "Script checklist", "Evening report"],
+    demo: "https://adil240199.github.io/sales-call-review/", demoLabel: "Live Demo",
+    demoNote: "Demo data is fictional — it shows the scenario, not real calls.",
+    details: "https://github.com/Adil240199/sales-call-review",
+    image: "/adil-portfolio/sales-call-review.webp",
+    images: [
+      { src: "/adil-portfolio/sales-call-review.webp", alt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores." },
+      { src: "/adil-portfolio/sales-call-review-2.webp", alt: "A single call opened: transcript with the script stages checked and scored." },
+      { src: "/adil-portfolio/sales-call-review-3.webp", alt: "The sales script checklist: five mandatory stages each call is checked against." },
+    ] as ProjectImage[] | null,
+    imageAlt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores.",
+    imagePos: "object-top",
+  },
+  {
+    id: "03", name: "School English LMS", tag: "Education / LMS", tagTone: "bg-sky-400/20 text-sky-300",
     desc: "A learning management system for an online English school — lessons, scheduling and a personalised learning experience. It grew from a learning project into a working product.",
     tech: ["React.js", "Node.js", "MongoDB"],
     demo: "https://school-raymea.vercel.app/", demoLabel: "Live Site",
     demoNote: null as string | null,
     details: "https://www.threads.com/@adik_mukhametov/post/DfCRXm0Dv89",
     image: "/adil-portfolio/lms-dashboard.webp",
+    images: null as ProjectImage[] | null,
     imageAlt: "Real frame from the LMS walkthrough video: the course dashboard with progress tracking.",
     imagePos: "object-center",
   },
   {
-    id: "03", name: "CRM Platform", tag: "CRM", tagTone: "bg-pink/20 text-pink",
+    id: "04", name: "CRM Platform", tag: "CRM", tagTone: "bg-pink/20 text-pink",
     desc: "A custom CRM solution built with Django and Next.js. [Editable placeholder — add a short description, scope and links when ready. No features or results are claimed here.]",
     tech: ["Django", "Next.js"],
     demo: null as string | null, demoLabel: "Live Demo",
     demoNote: null as string | null,
     details: null as string | null,
     image: null as string | null,
+    images: null as ProjectImage[] | null,
     imageAlt: "",
     imagePos: "object-center",
   },
   {
-    id: "04", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
+    id: "05", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
     desc: "Website for a law firm. My role: UI/UX, page structure and the visual part of the interface.",
     tech: ["UI/UX", "Page structure", "Visual design"],
     demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
     demoNote: null as string | null,
     details: "https://www.threads.com/@adik_mukhametov/post/DguUY9aiDEU",
     image: "/adil-portfolio/kancelaria-hasso.webp",
+    images: null as ProjectImage[] | null,
     imageAlt: "Case-study poster for the Kancelaria Hasso website: desktop and mobile screens, palette and services.",
     imagePos: "object-top",
   },
@@ -317,10 +338,7 @@ export default function Home() {
                     <h3 className="mt-4 font-display text-2xl font-bold leading-snug transition-colors group-hover:text-lav">{p.name}</h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate">{p.desc}</p>
                     {p.image ? (
-                      <div className="mt-5 overflow-hidden rounded-2xl border border-white/10">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.image} alt={p.imageAlt} loading="lazy" className={`aspect-[16/10] w-full object-cover ${p.imagePos} transition-transform duration-500 group-hover:scale-[1.04]`} />
-                      </div>
+                      <ProjectVisual images={p.images ?? [{ src: p.image, alt: p.imageAlt }]} imagePos={p.imagePos} />
                     ) : (
                       <div className="mt-5 rounded-2xl border border-white/10 bg-ink p-5">
                         <p className="font-display text-lg font-bold">{p.name}</p>
@@ -348,16 +366,6 @@ export default function Home() {
                     <span className="mt-2 block text-sm leading-relaxed text-slate">Tell me what eats your team&apos;s time — I&apos;ll tell you honestly whether it can be automated.</span>
                   </span>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold">Let&apos;s talk <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span></span>
-                </a>
-              </Reveal>
-              <Reveal delay={0.21} variant="scale" className="h-full">
-                <a href={THREADS} target="_blank" rel="noopener noreferrer" className="glass group flex h-full min-h-[22rem] flex-col justify-between rounded-[1.75rem] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-lav/50">
-                  <span className="rounded-full bg-violet/25 px-3 py-1 text-xs font-bold text-lav self-start">Behind the scenes</span>
-                  <span>
-                    <span className="block font-display text-2xl font-bold leading-snug">Follow the work on Threads</span>
-                    <span className="mt-2 block text-sm leading-relaxed text-slate">DevLogs, project walkthroughs and automation examples — as I build them.</span>
-                  </span>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-lav">@adik_mukhametov <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">↗</span></span>
                 </a>
               </Reveal>
             </div>
