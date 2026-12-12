@@ -9,13 +9,50 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(167, 1
 ::selection { background: #EDB35B; color: #0A0D1A; }
 :focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; border-radius: 4px; }
 
-/* Italic pink-lavender gradient word (hero headline, reference style) */
+/* Italic pink-lavender gradient word (hero headline, reference style).
+   Editorial treatment: serif italic mixed into the grotesque headline —
+   the Pinterest "website aesthetic" signature. */
 .text-gradient-lav {
+  font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
   background: linear-gradient(92deg, #F0A6D8 0%, #D9A7F0 45%, #A78BFA 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Serif italic accent for pull-quotes and editorial asides */
+.font-serifit {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Giant outlined display type (ADIL watermark, section numerals) */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 246, 251, 0.16);
+}
+.text-outline-faint {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 246, 251, 0.10);
+}
+
+/* Hairline editorial rule */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(244,246,251,0.28), rgba(244,246,251,0.06));
+}
+
+/* Project imagery gently zooms inside its frame on card hover */
+.project-card img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease; }
+.project-card:hover img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) {
+  .project-card img { transition: none; }
+  .project-card:hover img { transform: none; }
 }
 
 /* Subtle glass card used across the dark theme */

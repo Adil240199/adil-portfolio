@@ -9,7 +9,7 @@ export type ProjectImage = { src: string; alt: string };
  * several screenshots of the same product. Pauses on hover/focus and
  * stays static when the visitor prefers reduced motion.
  */
-export default function ProjectVisual({ images, imagePos }: { images: ProjectImage[]; imagePos: string }) {
+export default function ProjectVisual({ images, imagePos, className = "mt-5", fill = false }: { images: ProjectImage[]; imagePos: string; className?: string; fill?: boolean }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -23,13 +23,13 @@ export default function ProjectVisual({ images, imagePos }: { images: ProjectIma
 
   return (
     <div
-      className="relative mt-5 overflow-hidden rounded-2xl border border-white/10"
+      className={`relative overflow-hidden border-white/10 ${fill ? "h-full min-h-[280px] lg:min-h-full" : "rounded-2xl border"} ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative aspect-[16/10] w-full">
+      <div className={fill ? "absolute inset-0" : "relative aspect-[16/10] w-full"}>
         {images.map((img, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
