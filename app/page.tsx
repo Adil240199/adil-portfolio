@@ -89,18 +89,7 @@ const PROJECTS = [
     imagePos: "object-center",
   },
   {
-    id: "06", name: "CRM Platform", tag: "CRM", tagTone: "bg-pink/20 text-pink",
-    desc: "A custom CRM solution built with Django and Next.js. [Editable placeholder — add a short description, scope and links when ready. No features or results are claimed here.]",
-    tech: ["Django", "Next.js"],
-    demo: null as string | null, demoLabel: "Live Demo",
-    demoNote: null as string | null,
-    image: null as string | null,
-    images: null as ProjectImage[] | null,
-    imageAlt: "",
-    imagePos: "object-center",
-  },
-  {
-    id: "07", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
+    id: "06", name: "Kancelaria Hasso", tag: "Law firm website", tagTone: "bg-gold/20 text-gold",
     desc: "Website for a law firm. My role: UI/UX, page structure and the visual part of the interface.",
     tech: ["UI/UX", "Page structure", "Visual design"],
     demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
@@ -374,7 +363,7 @@ export default function Home() {
         {/* C — PROJECTS */}
         <section id="projects" className="scroll-mt-24 border-t border-white/[0.06] bg-night/60 py-20 sm:py-24 lg:py-32" aria-labelledby="projects-heading">
           <div className="mx-auto max-w-shell px-5 md:px-8">
-            <SectionMeta left="Selected projects" right="Work — 07" />
+            <SectionMeta left="Selected projects" right="Work — 06" />
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal variant="clip"><Eyebrow index="02">Selected Projects</Eyebrow>
               <h2 id="projects-heading" className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
@@ -420,11 +409,11 @@ export default function Home() {
                 </Reveal>
                 );
               })}
-              {/* CTA tile balances the last row (7 projects + CTA = even grid) */}
-              <Reveal delay={0.14} variant="scale" className="h-full">
+              {/* CTA tile balances the last row (6 projects + wide CTA = even grid) */}
+              <Reveal delay={0.14} variant="scale" className="h-full xl:col-span-2">
                 <a href="#contact" className="group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-[#1B2340] via-[#241B3A] to-ink p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 sm:p-8">
                   <span className="font-serifit pointer-events-none absolute -right-2 top-2 select-none text-[6rem] leading-none text-white/[0.06]" aria-hidden="true">next?</span>
-                  <span className="relative text-xs font-bold uppercase tracking-[0.22em] text-pink">Your project — (08)</span>
+                  <span className="relative text-xs font-bold uppercase tracking-[0.22em] text-pink">Your project — (07)</span>
                   <span className="relative">
                     <span className="block font-display text-3xl font-extrabold leading-[1.05] tracking-tight">Have a process worth <span className="text-gradient-lav">automating?</span></span>
                     <span className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-3 text-sm font-bold text-ink transition group-hover:bg-pink">Let&apos;s Talk ↗</span>
