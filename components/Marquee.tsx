@@ -1,12 +1,10 @@
 "use client";
 
-/** Infinite kinetic marquee strip (reference wording). Content is duplicated for a seamless loop; the duplicate is aria-hidden. */
-const ITEMS = ["Business Automation", "AI Integrations", "Custom Web Apps", "CRM & LMS", "Process Optimization", "Digital Solutions"];
-
-export default function Marquee() {
+/** Infinite kinetic marquee strip. Content is duplicated for a seamless loop; the duplicate is aria-hidden. */
+export default function Marquee({ items }: { items: string[] }) {
   const row = (hidden: boolean) => (
     <span className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {ITEMS.map((t) => (
+      {items.map((t) => (
         <span key={t} className="flex items-center whitespace-nowrap">
           <span className="px-7 font-display text-base font-extrabold uppercase tracking-[0.24em] text-paper/85 sm:text-lg">{t}</span>
           <span className="text-gold" aria-hidden="true">✦</span>

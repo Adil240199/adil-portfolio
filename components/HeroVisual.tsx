@@ -1,5 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
+import type { Strings } from "../app/i18n";
 
 /**
  * Hero visual (reference composition, built in code — no stock photo):
@@ -38,10 +39,10 @@ function Chip({ icon, title, text, className, delay }: {
   );
 }
 
-export default function HeroVisual() {
+export default function HeroVisual({ strings }: { strings: Strings["heroVisual"] }) {
   const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto w-full max-w-[560px]" role="img" aria-label="Laptop showing the words Build, Automate, Integrate, surrounded by AI Automation, Integrations and Web Development">
+    <div className="relative mx-auto w-full max-w-[560px]" role="img" aria-label={strings.ariaLabel}>
       {/* Planet glow behind the laptop */}
       <div
         className="absolute -right-8 -top-10 h-72 w-72 rounded-full opacity-70 blur-2xl"
@@ -84,8 +85,10 @@ export default function HeroVisual() {
               <div className="absolute left-5 top-4 flex items-center gap-1.5 text-[11px] font-black tracking-widest text-white/90">
                 <span className="text-gold">▲</span> ADIL
               </div>
-              <div className="absolute left-6 top-[38%] font-display text-2xl font-black italic leading-[1.15] tracking-wide text-white drop-shadow-lg sm:text-3xl">
-                BUILD<br />AUTOMATE<br />INTEGRATE
+              <div className={`absolute left-6 top-[38%] font-display font-black italic leading-[1.15] tracking-wide text-white drop-shadow-lg ${strings.screenClass}`}>
+                {strings.screenWords.map((w, i) => (
+                  <span key={w}>{w}{i < strings.screenWords.length - 1 && <br />}</span>
+                ))}
               </div>
               <div className="absolute bottom-4 left-6 h-1 w-10 rounded-full bg-gold" aria-hidden="true" />
               {/* Screen glare */}
@@ -101,9 +104,9 @@ export default function HeroVisual() {
 
       {/* Floating glass chips */}
       <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.7, ease: [0.22, 1, 0.36, 1] }} className="contents">
-        <Chip icon="bolt" title="AI Automation" text="Save time & reduce manual work" className="left-0 top-2 sm:left-0 sm:top-6" delay="0.6s" />
-        <Chip icon="layers" title="Integrations" text="Connect tools, processes and data" className="right-0 top-[40%] sm:right-0 sm:top-[42%]" delay="1.8s" />
-        <Chip icon="code" title="Web Development" text="Custom digital products" className="bottom-0 left-1 sm:bottom-2 sm:left-6" delay="1.1s" />
+        <Chip icon="bolt" title={strings.chips[0].title} text={strings.chips[0].text} className="left-0 top-2 sm:left-0 sm:top-6" delay="0.6s" />
+        <Chip icon="layers" title={strings.chips[1].title} text={strings.chips[1].text} className="right-0 top-[40%] sm:right-0 sm:top-[42%]" delay="1.8s" />
+        <Chip icon="code" title={strings.chips[2].title} text={strings.chips[2].text} className="bottom-0 left-1 sm:bottom-2 sm:left-6" delay="1.1s" />
       </motion.div>
     </div>
   );
