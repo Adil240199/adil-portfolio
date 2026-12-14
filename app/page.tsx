@@ -27,7 +27,7 @@ const PROJECTS = [
     tech: ["AI assistant", "Booking flow", "Messaging channels"],
     demo: "https://ai-admin-validation.onrender.com/demo", demoLabel: "Live Demo",
     demoNote: "Demo runs on a free tier and may take a moment to wake up.",
-    image: "/adil-portfolio/ai-admin-demo.webp",
+    image: "/ai-admin-demo.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Real screenshot of the AI Business Assistant demo: it answers questions while the team cuts hair.",
     imagePos: "object-top",
@@ -38,11 +38,11 @@ const PROJECTS = [
     tech: ["Call transcripts", "Script checklist", "Evening report"],
     demo: "https://adil240199.github.io/sales-call-review/", demoLabel: "Live Demo",
     demoNote: "Demo data is fictional — it shows the scenario, not real calls.",
-    image: "/adil-portfolio/sales-call-review.webp",
+    image: "/sales-call-review.webp",
     images: [
-      { src: "/adil-portfolio/sales-call-review.webp", alt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores." },
-      { src: "/adil-portfolio/sales-call-review-2.webp", alt: "A single call opened: transcript with the script stages checked and scored." },
-      { src: "/adil-portfolio/sales-call-review-3.webp", alt: "The sales script checklist: five mandatory stages each call is checked against." },
+      { src: "/sales-call-review.webp", alt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores." },
+      { src: "/sales-call-review-2.webp", alt: "A single call opened: transcript with the script stages checked and scored." },
+      { src: "/sales-call-review-3.webp", alt: "The sales script checklist: five mandatory stages each call is checked against." },
     ] as ProjectImage[] | null,
     imageAlt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores.",
     imagePos: "object-top",
@@ -53,11 +53,11 @@ const PROJECTS = [
     tech: ["Missed-call handling", "Order taking", "After-hours cover"],
     demo: "https://adil240199.github.io/voice-operator-demo/", demoLabel: "Live Demo",
     demoNote: "Browser simulation with made-up data — no real phone line is connected.",
-    image: "/adil-portfolio/voice-operator.webp",
+    image: "/voice-operator.webp",
     images: [
-      { src: "/adil-portfolio/voice-operator.webp", alt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team." },
-      { src: "/adil-portfolio/voice-operator-2.webp", alt: "Demo call in progress: the operator reads the order back and asks the caller to confirm it." },
-      { src: "/adil-portfolio/voice-operator-3.webp", alt: "Order collected and ready to send to the manager for a final check." },
+      { src: "/voice-operator.webp", alt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team." },
+      { src: "/voice-operator-2.webp", alt: "Demo call in progress: the operator reads the order back and asks the caller to confirm it." },
+      { src: "/voice-operator-3.webp", alt: "Order collected and ready to send to the manager for a final check." },
     ] as ProjectImage[] | null,
     imageAlt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team.",
     imagePos: "object-top",
@@ -68,11 +68,11 @@ const PROJECTS = [
     tech: ["Discrepancy checks", "Human in the loop", "CSV export"],
     demo: "https://adil240199.github.io/primary-docs/", demoLabel: "Live Demo",
     demoNote: "Training scenario — companies and figures are fictional; OCR is not connected in the demo.",
-    image: "/adil-portfolio/primary-docs.webp",
+    image: "/primary-docs.webp",
     images: [
-      { src: "/adil-portfolio/primary-docs.webp", alt: "Primary Docs Review workspace: document queue, the original invoice and its fields side by side, with VAT mismatch flagged." },
-      { src: "/adil-portfolio/primary-docs-2.webp", alt: "Checking the fields against the original: the VAT amount is highlighted, confirmation stays locked until remarks are fixed, confirmed records export to CSV." },
-      { src: "/adil-portfolio/primary-docs-3.webp", alt: "Primary Docs Review landing: documents ready for review first, and only then for export." },
+      { src: "/primary-docs.webp", alt: "Primary Docs Review workspace: document queue, the original invoice and its fields side by side, with VAT mismatch flagged." },
+      { src: "/primary-docs-2.webp", alt: "Checking the fields against the original: the VAT amount is highlighted, confirmation stays locked until remarks are fixed, confirmed records export to CSV." },
+      { src: "/primary-docs-3.webp", alt: "Primary Docs Review landing: documents ready for review first, and only then for export." },
     ] as ProjectImage[] | null,
     imageAlt: "Primary Docs Review workspace: document queue, the original invoice and its fields side by side, with VAT mismatch flagged.",
     imagePos: "object-top",
@@ -83,7 +83,7 @@ const PROJECTS = [
     tech: ["React.js", "Node.js", "MongoDB"],
     demo: "https://school-raymea.vercel.app/", demoLabel: "Live Site",
     demoNote: null as string | null,
-    image: "/adil-portfolio/lms-dashboard.webp",
+    image: "/lms-dashboard.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Real frame from the LMS walkthrough video: the course dashboard with progress tracking.",
     imagePos: "object-center",
@@ -94,7 +94,7 @@ const PROJECTS = [
     tech: ["UI/UX", "Page structure", "Visual design"],
     demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
     demoNote: null as string | null,
-    image: "/adil-portfolio/kancelaria-hasso.webp",
+    image: "/kancelaria-hasso.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Case-study poster for the Kancelaria Hasso website: desktop and mobile screens, palette and services.",
     imagePos: "object-top",
@@ -289,9 +289,9 @@ export default function Home() {
               <div className="mt-10 flex items-center gap-4">
                 <div className="flex -space-x-3">
                   {[
-                    { src: "/adil-portfolio/ai-admin-demo.webp", alt: "AI Business Assistant demo" },
-                    { src: "/adil-portfolio/lms-dashboard.webp", alt: "School English LMS dashboard" },
-                    { src: "/adil-portfolio/kancelaria-hasso.webp", alt: "Kancelaria Hasso website" },
+                    { src: "/ai-admin-demo.webp", alt: "AI Business Assistant demo" },
+                    { src: "/lms-dashboard.webp", alt: "School English LMS dashboard" },
+                    { src: "/kancelaria-hasso.webp", alt: "Kancelaria Hasso website" },
                   ].map((t) => (
                     <img key={t.src} src={t.src} alt={t.alt} loading="lazy" className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-ink" />
                   ))}
@@ -505,7 +505,7 @@ export default function Home() {
                 <div className="pointer-events-none absolute -left-4 -top-4 h-full w-full rounded-[1.75rem] border border-pink/30" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/adil-portfolio/about-work.webp" alt="Adil at work: the School English LMS open on a laptop next to its code." loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03] sm:aspect-[4/5]" />
+                  <img src="/about-work.webp" alt="Adil at work: the School English LMS open on a laptop next to its code." loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03] sm:aspect-[4/5]" />
                 </div>
                 <figcaption className="mt-4 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.22em] text-slate">
                   <span className="whitespace-nowrap">Fig. 01</span>

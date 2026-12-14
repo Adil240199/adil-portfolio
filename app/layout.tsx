@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://adil240199.github.io/adil-portfolio";
+const siteUrl = "https://adillab.is-a.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "ADIL",
   },
   twitter: { card: "summary_large_image", title: "ADIL — AI Automation & Full-Stack Development", description: "Turning ideas into intelligent digital solutions." },
-  icons: { icon: "/adil-portfolio/favicon.svg" },
+  icons: { icon: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

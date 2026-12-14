@@ -2,7 +2,7 @@
 
 Premium personal portfolio. Next.js 14 + TypeScript + Tailwind CSS, static export for GitHub Pages.
 
-**Live site:** https://adil240199.github.io/adil-portfolio/ (GitHub Pages, source: GitHub Actions)
+**Live site:** https://adillab.is-a.dev/ (GitHub Pages, source: GitHub Actions)
 
 ## Motion
 Framer Motion only, no heavy 3D libraries. Scroll progress bar, kinetic word-stagger headlines (`components/KineticText.tsx`, incl. the italic pink-lavender gradient word), animated marquee (`components/Marquee.tsx`), magnetic buttons (`components/Magnetic.tsx`, desktop only), cursor spotlight (`components/CursorGlow.tsx`, desktop only), scroll-driven How I Work timeline, section clip/fade reveals (`components/Reveal.tsx`), CSS/SVG laptop hero visual with floating glass chips (`components/HeroVisual.tsx`). All motion respects `prefers-reduced-motion` and has lightweight mobile fallbacks.
