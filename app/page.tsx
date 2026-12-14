@@ -11,7 +11,6 @@ import Marquee from "../components/Marquee";
 import ProjectVisual, { type ProjectImage } from "../components/ProjectVisual";
 
 const EMAIL = "adik.muhametov@gmail.com";
-const GITHUB = "https://github.com/Adil240199";
 const LINKEDIN = "https://www.linkedin.com/in/adilzhan-mukhametov-893a842b1/";
 const THREADS = "https://www.threads.net/@adik_mukhametov";
 
@@ -28,7 +27,6 @@ const PROJECTS = [
     tech: ["AI assistant", "Booking flow", "Messaging channels"],
     demo: "https://ai-admin-validation.onrender.com/demo", demoLabel: "Live Demo",
     demoNote: "Demo runs on a free tier and may take a moment to wake up.",
-    details: "https://www.threads.com/@adik_mukhametov/post/DguVg9QCB2j",
     image: "/adil-portfolio/ai-admin-demo.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Real screenshot of the AI Business Assistant demo: it answers questions while the team cuts hair.",
@@ -40,7 +38,6 @@ const PROJECTS = [
     tech: ["Call transcripts", "Script checklist", "Evening report"],
     demo: "https://adil240199.github.io/sales-call-review/", demoLabel: "Live Demo",
     demoNote: "Demo data is fictional — it shows the scenario, not real calls.",
-    details: "https://github.com/Adil240199/sales-call-review",
     image: "/adil-portfolio/sales-call-review.webp",
     images: [
       { src: "/adil-portfolio/sales-call-review.webp", alt: "Sales Call Review evening report: where deals were lost today, refusal reasons and manager scores." },
@@ -56,7 +53,6 @@ const PROJECTS = [
     tech: ["Missed-call handling", "Order taking", "After-hours cover"],
     demo: "https://adil240199.github.io/voice-operator-demo/", demoLabel: "Live Demo",
     demoNote: "Browser simulation with made-up data — no real phone line is connected.",
-    details: "https://github.com/Adil240199/voice-operator-demo",
     image: "/adil-portfolio/voice-operator.webp",
     images: [
       { src: "/adil-portfolio/voice-operator.webp", alt: "On the Line overview: missed calls over the last seven days and what the operator sent to the team." },
@@ -72,7 +68,6 @@ const PROJECTS = [
     tech: ["Discrepancy checks", "Human in the loop", "CSV export"],
     demo: "https://adil240199.github.io/primary-docs/", demoLabel: "Live Demo",
     demoNote: "Training scenario — companies and figures are fictional; OCR is not connected in the demo.",
-    details: "https://github.com/Adil240199/primary-docs",
     image: "/adil-portfolio/primary-docs.webp",
     images: [
       { src: "/adil-portfolio/primary-docs.webp", alt: "Primary Docs Review workspace: document queue, the original invoice and its fields side by side, with VAT mismatch flagged." },
@@ -88,7 +83,6 @@ const PROJECTS = [
     tech: ["React.js", "Node.js", "MongoDB"],
     demo: "https://school-raymea.vercel.app/", demoLabel: "Live Site",
     demoNote: null as string | null,
-    details: "https://www.threads.com/@adik_mukhametov/post/DfCRXm0Dv89",
     image: "/adil-portfolio/lms-dashboard.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Real frame from the LMS walkthrough video: the course dashboard with progress tracking.",
@@ -100,7 +94,6 @@ const PROJECTS = [
     tech: ["Django", "Next.js"],
     demo: null as string | null, demoLabel: "Live Demo",
     demoNote: null as string | null,
-    details: null as string | null,
     image: null as string | null,
     images: null as ProjectImage[] | null,
     imageAlt: "",
@@ -112,7 +105,6 @@ const PROJECTS = [
     tech: ["UI/UX", "Page structure", "Visual design"],
     demo: "https://kancelariahasso.pl/", demoLabel: "Live Site",
     demoNote: null as string | null,
-    details: "https://www.threads.com/@adik_mukhametov/post/DguUY9aiDEU",
     image: "/adil-portfolio/kancelaria-hasso.webp",
     images: null as ProjectImage[] | null,
     imageAlt: "Case-study poster for the Kancelaria Hasso website: desktop and mobile screens, palette and services.",
@@ -421,7 +413,6 @@ export default function Home() {
                       </ul>
                       <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
                         {p.demo ? <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-pink">{p.demoLabel} <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">↗</span></a> : <span className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-slate">Live link — to be added</span>}
-                        {p.details && <a href={p.details} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-paper transition hover:border-white hover:bg-white/10">Details <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span></a>}
                       </div>
                       {p.demoNote && <p className="mt-3 text-xs text-slate">{p.demoNote}</p>}
                     </div>
@@ -565,7 +556,6 @@ export default function Home() {
               <p className="relative mx-auto mt-4 max-w-xl text-lg text-slate">Let&apos;s turn it into a smarter digital solution.</p>
               <div className="relative mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Magnetic className="w-full sm:w-auto"><a href={`mailto:${EMAIL}`} className="flex min-h-[52px] w-full items-center justify-center break-all rounded-full bg-gold px-6 py-3 text-center text-sm font-bold text-ink transition hover:brightness-110 sm:w-auto sm:text-base">Email — {EMAIL}</a></Magnetic>
-                <Magnetic className="w-full sm:w-auto"><a href={GITHUB} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">GitHub ↗</a></Magnetic>
                 <Magnetic className="w-full sm:w-auto"><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">LinkedIn ↗</a></Magnetic>
                 <Magnetic className="w-full sm:w-auto"><a href={THREADS} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white/25 px-6 py-3 text-center font-semibold text-paper transition hover:bg-white hover:text-ink sm:w-auto">Threads ↗</a></Magnetic>
               </div>
