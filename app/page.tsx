@@ -25,7 +25,9 @@ const SERVICES_BASE = [
 const PROJECTS_BASE = [
   { id: "01", name: "AI Business Assistant", tagTone: "bg-violet/25 text-lav",
     demo: "https://ai-admin-validation.onrender.com/demo",
-    image: "/ai-admin-demo.webp", imageSrcs: null as string[] | null, imagePos: "object-top" },
+    image: "/ai-admin-demo.webp",
+    imageSrcs: ["/ai-admin-demo.webp", "/ai-admin-2.webp", "/ai-admin-3.webp"] as string[] | null,
+    imagePos: "object-center" },
   { id: "02", name: "Sales Call Review", tagTone: "bg-emerald-400/20 text-emerald-300",
     demo: "https://adil240199.github.io/sales-call-review/",
     image: "/sales-call-review.webp",
@@ -43,7 +45,9 @@ const PROJECTS_BASE = [
     imagePos: "object-top" },
   { id: "05", name: "School English LMS", tagTone: "bg-sky-400/20 text-sky-300",
     demo: "https://school-raymea.vercel.app/",
-    image: "/lms-dashboard.webp", imageSrcs: null as string[] | null, imagePos: "object-center" },
+    image: "/lms-dashboard.webp",
+    imageSrcs: ["/lms-dashboard.webp", "/lms-2.webp", "/lms-3.webp"] as string[] | null,
+    imagePos: "object-center" },
   { id: "06", name: "Kancelaria Hasso", tagTone: "bg-gold/20 text-gold",
     demo: "https://kancelariahasso.pl/",
     image: "/kancelaria-hasso.webp", imageSrcs: null as string[] | null, imagePos: "object-top" },
@@ -394,8 +398,8 @@ export default function Home() {
                 <Reveal key={p.id} delay={(i % 3) * 0.07} variant="scale" className={`h-full ${featured ? "lg:col-span-2" : ""}`}>
                   <article className={`project-card glass group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_70px_-28px_rgba(0,0,0,0.85)] ${featured ? "lg:flex-row" : ""}`}>
                     {p.image ? (
-                      <div className={`relative ${featured ? "lg:order-2 lg:w-[54%] lg:shrink-0" : ""}`}>
-                        <ProjectVisual images={images ?? [{ src: p.image, alt: p.imageAlt }]} imagePos={p.imagePos} className="" fill={featured} />
+                      <div className={`relative ${featured ? "flex items-center bg-gradient-to-br from-violet/[0.14] via-transparent to-pink/[0.08] p-4 sm:p-5 lg:order-2 lg:w-[54%] lg:shrink-0 lg:p-6" : ""}`}>
+                        <ProjectVisual images={images ?? [{ src: p.image, alt: p.imageAlt }]} imagePos={p.imagePos} className={featured ? "w-full shadow-[0_30px_70px_-24px_rgba(0,0,0,0.85)]" : ""} />
                         <span className="text-outline pointer-events-none absolute -bottom-3 right-4 z-10 select-none font-display text-7xl mix-blend-difference font-black leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]" aria-hidden="true">{p.id}</span>
                       </div>
                     ) : (

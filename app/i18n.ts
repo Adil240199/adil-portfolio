@@ -179,8 +179,12 @@ export const STRINGS: Record<Lang, Strings> = {
         tech: ["AI assistant", "Booking flow", "Messaging channels"],
         demoLabel: "Live Demo",
         demoNote: "Demo runs on a free tier and may take a moment to wake up.",
-        imageAlt: "Real screenshot of the AI Business Assistant demo: it answers questions while the team cuts hair.",
-        imageAlts: null,
+        imageAlt: "AI Business Assistant demo in a browser frame: bookings while you work, chat with the barbershop front desk.",
+        imageAlts: [
+          "AI Business Assistant demo in a browser frame: bookings while you work, chat with the barbershop front desk.",
+          "Chat close-up: the assistant greets the customer and offers booking, opening hours and price list.",
+          "The same assistant in WhatsApp: one administrator for web, WhatsApp, Viber, Messenger and Instagram.",
+        ],
       },
       {
         tag: "Sales Analytics",
@@ -227,8 +231,12 @@ export const STRINGS: Record<Lang, Strings> = {
         tech: ["React.js", "Node.js", "MongoDB"],
         demoLabel: "Live Site",
         demoNote: null,
-        imageAlt: "Real frame from the LMS walkthrough video: the course dashboard with progress tracking.",
-        imageAlts: null,
+        imageAlt: "Adil School landing in a browser frame: launch your own online English school.",
+        imageAlts: [
+          "Adil School landing in a browser frame: launch your own online English school.",
+          "Everything a teacher needs: courses, students, tests, certificates, payments and analytics.",
+          "Launch in four steps: create your school, add a course, invite students, get paid.",
+        ],
       },
       {
         tag: "Law firm website",
@@ -352,8 +360,12 @@ export const STRINGS: Record<Lang, Strings> = {
         tech: ["AI-ассистент", "Сценарий записи", "Каналы сообщений"],
         demoLabel: "Живое демо",
         demoNote: "Демо работает на бесплатном тарифе и может немного подождать при пробуждении.",
-        imageAlt: "Настоящий скриншот демо AI Business Assistant: ассистент отвечает на вопросы, пока команда стрижёт.",
-        imageAlts: null,
+        imageAlt: "Демо AI Business Assistant в рамке браузера: записи, пока вы работаете, чат с ресепшн барбершопа.",
+        imageAlts: [
+          "Демо AI Business Assistant в рамке браузера: записи, пока вы работаете, чат с ресепшн барбершопа.",
+          "Чат крупным планом: ассистент приветствует клиента и предлагает запись, часы работы и цены.",
+          "Тот же ассистент в WhatsApp: один администратор для веба, WhatsApp, Viber, Messenger и Instagram.",
+        ],
       },
       {
         tag: "Аналитика продаж",
@@ -400,8 +412,12 @@ export const STRINGS: Record<Lang, Strings> = {
         tech: ["React.js", "Node.js", "MongoDB"],
         demoLabel: "Живой сайт",
         demoNote: null,
-        imageAlt: "Настоящий кадр из видеообзора LMS: дашборд курса с отслеживанием прогресса.",
-        imageAlts: null,
+        imageAlt: "Лендинг Adil School в рамке браузера: запустите свою онлайн-школу английского.",
+        imageAlts: [
+          "Лендинг Adil School в рамке браузера: запустите свою онлайн-школу английского.",
+          "Всё, что нужно преподавателю: курсы, ученики, тесты, сертификаты, платежи и аналитика.",
+          "Запуск в четыре шага: создать школу, добавить курс, пригласить учеников, принимать оплату.",
+        ],
       },
       {
         tag: "Сайт юридической фирмы",
