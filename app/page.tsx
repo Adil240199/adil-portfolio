@@ -44,7 +44,7 @@ const PROJECTS_BASE = [
     imageSrcs: ["/primary-docs.webp", "/primary-docs-2.webp", "/primary-docs-3.webp"] as string[] | null,
     imagePos: "object-top" },
   { id: "05", name: "School English LMS", tagTone: "bg-sky-500/12 text-sky-700",
-    demo: "https://school-raymea.vercel.app/",
+    demo: null as string | null,
     image: "/lms-dashboard.webp",
     imageSrcs: ["/lms-dashboard.webp", "/lms-2.webp", "/lms-3.webp"] as string[] | null,
     imagePos: "object-center" },

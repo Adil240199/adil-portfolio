@@ -171,7 +171,7 @@ export const STRINGS: Record<Lang, Strings> = {
     projectsIntro: "No invented results or testimonials — each project is shown as it is, with a live link where one exists.",
     projectPreview: (tag) => `Preview — ${tag}. Open the live link to try it.`,
     technologiesAria: "Technologies",
-    liveLinkSoon: "Live link — to be added",
+    liveLinkSoon: "In development",
     projects: [
       {
         tag: "AI Automation",
@@ -352,7 +352,7 @@ export const STRINGS: Record<Lang, Strings> = {
     projectsIntro: "Без выдуманных результатов и отзывов — каждый проект показан как есть, с живой ссылкой, где она есть.",
     projectPreview: (tag) => `Превью — ${tag}. Откройте живую ссылку, чтобы попробовать.`,
     technologiesAria: "Технологии",
-    liveLinkSoon: "Живая ссылка — скоро",
+    liveLinkSoon: "В разработке",
     projects: [
       {
         tag: "AI-автоматизация",
