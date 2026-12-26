@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 
 /**
  * Kinetic headline: words reveal one by one with a rising clip mask.
- * `highlight` marks the word that gets a gold underline sweep,
- * or — with `gradientHighlight` — the italic pink-lavender gradient word
+ * `highlight` marks the word that gets a blue underline sweep,
+ * or — with `gradientHighlight` — the blue gradient word
  * from the reference design (no underline in that case).
  *
  * Structure matters: the element observed by whileInView must be the
@@ -31,7 +31,7 @@ export default function KineticText({ text, highlight, gradientHighlight = false
             <span key={i} className={`relative inline-block ${isHi && gradientHighlight ? "text-gradient-lav" : ""}`}>
               {w}
               {isHi && !gradientHighlight && (
-                <span className="absolute -bottom-1 left-0 h-[0.18em] w-full rounded-full bg-gold" aria-hidden="true" />
+                <span className="absolute -bottom-1 left-0 h-[0.18em] w-full rounded-full bg-gradient-to-r from-[#2B7FFF] to-[#7FB3FF]" aria-hidden="true" />
               )}
               {i < words.length - 1 ? " " : ""}
             </span>
@@ -49,7 +49,7 @@ export default function KineticText({ text, highlight, gradientHighlight = false
             {w}
             {isHi && !gradientHighlight && (
               <motion.span
-                className="absolute -bottom-1 left-0 h-[0.18em] w-full origin-left rounded-full bg-gold"
+                className="absolute -bottom-1 left-0 h-[0.18em] w-full origin-left rounded-full bg-gradient-to-r from-[#2B7FFF] to-[#7FB3FF]"
                 variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1 } }}
                 transition={{ duration: 0.7, delay: delay + 0.35 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 aria-hidden="true"

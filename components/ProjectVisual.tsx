@@ -23,7 +23,7 @@ export default function ProjectVisual({ images, imagePos, className = "mt-5", fi
 
   return (
     <div
-      className={`relative overflow-hidden border-white/10 ${fill ? "h-full min-h-[280px] lg:min-h-full" : "rounded-2xl border"} ${className}`}
+      className={`relative overflow-hidden border-white ${fill ? "h-full min-h-[280px] lg:min-h-full" : "rounded-2xl border"} ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -43,9 +43,9 @@ export default function ProjectVisual({ images, imagePos, className = "mt-5", fi
         ))}
       </div>
       {images.length > 1 && (
-        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-ink/55 px-2.5 py-1.5 backdrop-blur-sm" aria-hidden="true">
+        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-white/70 shadow-[0_8px_20px_-10px_rgba(31,111,235,0.7)] px-2.5 py-1.5 backdrop-blur-sm" aria-hidden="true">
           {images.map((img, i) => (
-            <span key={img.src} className={`h-1.5 rounded-full transition-all duration-500 ${i === index ? "w-4 bg-white" : "w-1.5 bg-white/40"}`} />
+            <span key={img.src} className={`h-1.5 rounded-full transition-all duration-500 ${i === index ? "w-4 bg-[#2B7FFF]" : "w-1.5 bg-ink/25"}`} />
           ))}
         </div>
       )}

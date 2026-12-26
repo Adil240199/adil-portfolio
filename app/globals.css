@@ -2,23 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 html { scroll-behavior: smooth; overflow-x: clip; }
-body { background: #0A0D1A; color: #F4F6FB; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(167, 139, 250, 0.25); }
-::selection { background: #EDB35B; color: #0A0D1A; }
-:focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; border-radius: 4px; }
+body {
+  background: linear-gradient(180deg, #F7FBFF 0%, #EAF3FE 46%, #F4F9FF 100%);
+  color: #0B1B33;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(43, 127, 255, 0.22); }
+::selection { background: #2B7FFF; color: #FFFFFF; }
+:focus-visible { outline: 3px solid #2B7FFF; outline-offset: 3px; border-radius: 4px; }
 
-/* Italic pink-lavender gradient word (hero headline, reference style).
-   Editorial treatment: serif italic mixed into the grotesque headline —
-   the Pinterest "website aesthetic" signature. */
+/* Blue gradient accent word in headlines (reference: "intelligence." in blue).
+   Clean grotesque, no serif — matches the light reference typography. */
 .text-gradient-lav {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.08em;
-  letter-spacing: -0.01em;
-  background: linear-gradient(92deg, #F0A6D8 0%, #D9A7F0 45%, #A78BFA 100%);
+  background: linear-gradient(92deg, #2B7FFF 0%, #4DA3FF 55%, #1F6FEB 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -31,20 +30,20 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(167, 1
   font-weight: 400;
 }
 
-/* Giant outlined display type (ADIL watermark, section numerals) */
+/* Giant pale display type (ADIL watermark, section numerals) */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 246, 251, 0.16);
+  -webkit-text-stroke: 1.5px rgba(43, 127, 255, 0.20);
 }
 .text-outline-faint {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 246, 251, 0.10);
+  -webkit-text-stroke: 1px rgba(43, 127, 255, 0.13);
 }
 
 /* Hairline editorial rule */
 .rule {
   height: 1px;
-  background: linear-gradient(90deg, rgba(244,246,251,0.28), rgba(244,246,251,0.06));
+  background: linear-gradient(90deg, rgba(11,27,51,0.22), rgba(11,27,51,0.05));
 }
 
 /* Project imagery gently zooms inside its frame on card hover */
@@ -55,31 +54,37 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(167, 1
   .project-card:hover img { transform: none; }
 }
 
-/* Glass card used across the dark theme: frosted panel, top light edge,
-   soft violet glow shadow (reference: floating glass UI over dusk scene) */
+/* Frosted glass card (reference): white translucent, thin light border,
+   soft blue-tinted shadow, top light edge. */
 .glass {
-  background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025) 55%, rgba(167,139,250,0.05));
-  border: 1px solid rgba(255,255,255,0.11);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 24px 60px -32px rgba(0,0,0,0.75), 0 0 70px -34px rgba(167,139,250,0.45);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(160deg, rgba(255,255,255,0.82), rgba(255,255,255,0.52) 55%, rgba(214,233,255,0.55));
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 24px 55px -28px rgba(31,111,235,0.35), 0 4px 18px -8px rgba(31,111,235,0.18);
+  backdrop-filter: blur(16px);
 }
+
+/* Soft animated light waves for the hero (reference glow ribbons) */
+.hero-waves {
+  background:
+    radial-gradient(60rem 26rem at 85% -10%, rgba(120,180,255,0.45), transparent 65%),
+    radial-gradient(44rem 22rem at -10% 55%, rgba(150,200,255,0.38), transparent 65%),
+    radial-gradient(38rem 18rem at 45% 115%, rgba(90,160,255,0.30), transparent 65%);
+}
+@keyframes wave-drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-2.5%,1.5%,0) scale(1.06); } }
+.animate-wave { animation: wave-drift 14s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-@keyframes dash { to { stroke-dashoffset: 0; } }
 @keyframes pulse-dot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .55; } }
 @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes float-y-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes draw-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-.animate-dash { stroke-dasharray: 6 6; animation: dash 2.4s linear infinite; }
 .animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 .animate-float { animation: float-y 5s ease-in-out infinite; }
 .animate-float-slow { animation: float-y-slow 7s ease-in-out infinite; }
 .animate-marquee { animation: marquee-x 32s linear infinite; }
-.animate-draw { stroke-dasharray: 100; animation: draw-line 1.6s ease-out 0.4s both; }
 .animate-orbit { animation: orbit-spin 40s linear infinite; transform-origin: center; }
-@media (prefers-reduced-motion: reduce) { .animate-dash, .animate-pulse-dot, .animate-float, .animate-float-slow, .animate-marquee, .animate-draw, .animate-orbit { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .animate-pulse-dot, .animate-float, .animate-float-slow, .animate-marquee, .animate-orbit, .animate-wave { animation: none; } }

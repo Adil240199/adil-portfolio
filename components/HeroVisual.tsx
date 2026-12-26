@@ -1,12 +1,14 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import type { MouseEvent } from "react";
 import type { Strings } from "../app/i18n";
 
 /**
- * Hero visual (reference composition, built in code — no stock photo):
- * a laptop on a dusk gradient, its screen reading BUILD / AUTOMATE /
- * INTEGRATE, a glowing orbit ring, a soft planet glow behind it, and
- * three floating glass chips for the core services.
+ * Hero visual (light glass reference, built in code — no stock photo):
+ * a frosted-glass laptop showing a light dashboard with the words
+ * BUILD / AUTOMATE / INTEGRATE, a soft blue orbit ring, pale blue glow
+ * behind it, and three floating glass chips for the core services.
+ * Gentle mouse parallax on fine-pointer desktops.
  */
 
 function Chip({ icon, title, text, className, delay }: {
@@ -23,16 +25,16 @@ function Chip({ icon, title, text, className, delay }: {
   };
   return (
     <div
-      className={`glass absolute z-20 flex max-w-[240px] items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] animate-float sm:max-w-none sm:gap-3 sm:px-4 sm:py-3 ${className}`}
+      className={`glass absolute z-20 flex max-w-[240px] items-center gap-2.5 rounded-2xl px-3 py-2.5 animate-float sm:max-w-none sm:gap-3 sm:px-4 sm:py-3 ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-lav sm:h-10 sm:w-10">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2B7FFF] to-[#1F6FEB] text-white shadow-[0_10px_22px_-10px_rgba(31,111,235,0.9)] sm:h-10 sm:w-10">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {paths[icon]}
         </svg>
       </span>
       <span className="min-w-0">
-        <span className="block text-[13px] font-bold leading-tight text-paper sm:text-sm">{title}</span>
+        <span className="block text-[13px] font-bold leading-tight text-ink sm:text-sm">{title}</span>
         <span className="block text-[11px] leading-snug text-slate sm:text-xs">{text}</span>
       </span>
     </div>
@@ -41,63 +43,95 @@ function Chip({ icon, title, text, className, delay }: {
 
 export default function HeroVisual({ strings }: { strings: Strings["heroVisual"] }) {
   const reduce = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 18, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 60, damping: 18, mass: 0.6 });
+  const laptopX = useTransform(sx, (v) => v * 10);
+  const laptopY = useTransform(sy, (v) => v * 8);
+  const glowX = useTransform(sx, (v) => v * -16);
+
+  function onMove(e: MouseEvent<HTMLDivElement>) {
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  }
+
   return (
-    <div className="relative mx-auto w-full max-w-[560px]" role="img" aria-label={strings.ariaLabel}>
-      {/* Planet glow behind the laptop */}
-      <div
-        className="absolute -right-8 -top-10 h-72 w-72 rounded-full opacity-70 blur-2xl"
-        style={{ background: "radial-gradient(circle at 35% 30%, #F0A6D8 0%, #7C5CFF 45%, #1B2340 75%)" }}
+    <div className="relative mx-auto w-full max-w-[560px]" role="img" aria-label={strings.ariaLabel} onMouseMove={onMove} onMouseLeave={() => { mx.set(0); my.set(0); }}>
+      {/* Pale blue glow behind the laptop */}
+      <motion.div
+        className="absolute -right-8 -top-10 h-72 w-72 rounded-full opacity-80 blur-2xl"
+        style={{ x: reduce ? 0 : glowX, background: "radial-gradient(circle at 35% 30%, #BFE0FF 0%, #6FB1FF 48%, rgba(234,243,254,0) 78%)" }}
         aria-hidden="true"
       />
-      <div className="absolute -left-10 bottom-0 h-56 w-56 rounded-full bg-deepblue/40 blur-3xl" aria-hidden="true" />
+      <div className="absolute -left-10 bottom-0 h-56 w-56 rounded-full bg-[#BFE0FF]/70 blur-3xl" aria-hidden="true" />
 
       {/* Orbit ring */}
       <svg viewBox="0 0 560 420" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <ellipse cx="280" cy="230" rx="255" ry="95" fill="none" stroke="url(#orbitGrad)" strokeWidth="1.5" strokeDasharray="2 6" className={reduce ? undefined : "animate-orbit"} style={{ transformOrigin: "280px 230px" }} />
         <defs>
           <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#F0A6D8" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#F0A6D8" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#A78BFA" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#2B7FFF" stopOpacity="0.08" />
+            <stop offset="50%" stopColor="#2B7FFF" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#7FB3FF" stopOpacity="0.08" />
           </linearGradient>
         </defs>
       </svg>
 
-      {/* Laptop */}
+      {/* Glass laptop / dashboard */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 36, rotate: 2 }}
         whileInView={{ opacity: 1, y: 0, rotate: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        style={{ x: reduce ? 0 : laptopX, y: reduce ? 0 : laptopY }}
         className="relative z-10 px-6 pt-8"
       >
         <div className="animate-float-slow">
-          {/* Screen */}
-          <div className="relative overflow-hidden rounded-[1.4rem] border border-white/20 bg-[#141A30] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]" style={{ transform: "perspective(1100px) rotateX(4deg) rotateY(-7deg)" }}>
-            <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: "linear-gradient(155deg, #232B52 0%, #46357E 42%, #9A63C4 74%, #F2A9D8 118%)" }}>
-              {/* Dusk mountains (SVG silhouettes, no photo) */}
-              <svg viewBox="0 0 560 350" className="absolute inset-x-0 bottom-0 h-[62%] w-full" preserveAspectRatio="none" aria-hidden="true">
-                <polygon points="0,350 90,150 190,290 300,110 420,300 480,190 560,320 560,350" fill="#171D42" opacity="0.9" />
-                <polygon points="0,350 140,230 260,350" fill="#12162F" opacity="0.95" />
-                <polygon points="300,110 330,150 300,168 272,138" fill="#F8C4E4" opacity="0.9" />
-                <polygon points="90,150 112,182 90,196 70,176" fill="#F0D3F2" opacity="0.75" />
-              </svg>
-              <div className="absolute left-5 top-4 flex items-center gap-1.5 text-[11px] font-black tracking-widest text-white/90">
-                <span className="text-gold">▲</span> ADIL
+          <div className="relative overflow-hidden rounded-[1.4rem] border border-white bg-white/80 shadow-[0_44px_90px_-34px_rgba(31,111,235,0.55)] backdrop-blur-xl" style={{ transform: "perspective(1100px) rotateX(4deg) rotateY(-7deg)" }}>
+            <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: "linear-gradient(155deg, #FFFFFF 0%, #EAF3FE 52%, #CFE4FD 100%)" }}>
+              {/* Dashboard chrome */}
+              <div className="absolute inset-x-0 top-0 flex items-center gap-1.5 border-b border-ink/[0.06] bg-white/70 px-4 py-2.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+                <span className="ml-3 flex items-center gap-1.5 text-[11px] font-black tracking-widest text-ink">
+                  <span className="text-[#2B7FFF]">▲</span> ADIL
+                </span>
               </div>
-              <div className={`absolute left-6 top-[38%] font-display font-black italic leading-[1.15] tracking-wide text-white drop-shadow-lg ${strings.screenClass}`}>
+              {/* Soft wave inside the screen */}
+              <svg viewBox="0 0 560 350" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[58%] w-full" aria-hidden="true">
+                <path d="M0,190 C110,130 210,240 330,180 C440,126 500,210 560,170 L560,350 L0,350 Z" fill="rgba(120,180,255,0.28)" />
+                <path d="M0,240 C130,190 240,290 370,235 C470,194 520,260 560,235 L560,350 L0,350 Z" fill="rgba(255,255,255,0.65)" />
+              </svg>
+              <div className={`absolute left-6 top-[30%] font-display font-black leading-[1.14] tracking-tight text-ink ${strings.screenClass}`}>
                 {strings.screenWords.map((w, i) => (
-                  <span key={w}>{w}{i < strings.screenWords.length - 1 && <br />}</span>
+                  <span key={w} className={i === 1 ? "text-gradient-lav" : undefined}>{w}{i < strings.screenWords.length - 1 && <br />}</span>
                 ))}
               </div>
-              <div className="absolute bottom-4 left-6 h-1 w-10 rounded-full bg-gold" aria-hidden="true" />
+              {/* Mini dashboard cards */}
+              <div className="absolute bottom-5 right-5 flex gap-2.5" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="w-16 rounded-xl border border-white bg-white/80 p-2 shadow-[0_14px_30px_-16px_rgba(31,111,235,0.55)] backdrop-blur sm:w-20">
+                    <div className="h-1.5 w-8 rounded-full bg-[#2B7FFF]/70" />
+                    <div className="mt-2 flex items-end gap-1">
+                      {[10, 16, 12, 20].map((h, j) => (
+                        <span key={j} className="w-2 rounded-sm bg-gradient-to-t from-[#2B7FFF] to-[#7FB3FF]" style={{ height: h + i * 2 }} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="absolute bottom-5 left-6 h-1 w-10 rounded-full bg-gradient-to-r from-[#2B7FFF] to-[#7FB3FF]" aria-hidden="true" />
               {/* Screen glare */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/12 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/50 via-transparent to-transparent" aria-hidden="true" />
             </div>
           </div>
           {/* Base / keyboard deck */}
-          <div className="relative mx-auto -mt-1 h-4 w-[112%] -translate-x-[5%] rounded-b-[1.2rem] border border-white/15 bg-gradient-to-b from-[#2A3352] to-[#141A30] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)]" aria-hidden="true">
-            <div className="mx-auto mt-1 h-1 w-24 rounded-full bg-white/20" />
+          <div className="relative mx-auto -mt-1 h-4 w-[112%] -translate-x-[5%] rounded-b-[1.2rem] border border-white bg-gradient-to-b from-white to-[#DCEBFD] shadow-[0_26px_50px_-22px_rgba(31,111,235,0.55)]" aria-hidden="true">
+            <div className="mx-auto mt-1 h-1 w-24 rounded-full bg-ink/10" />
           </div>
         </div>
       </motion.div>
