@@ -24,7 +24,7 @@ const SERVICES_BASE = [
 
 const PROJECTS_BASE = [
   { id: "01", name: "AI Business Assistant", tagTone: "bg-[#2B7FFF]/12 text-[#1F6FEB]",
-    demo: "https://ai-admin-validation.onrender.com/demo",
+    demo: "https://adil240199.github.io/ai-administrator-demo/",
     image: "/ai-admin-demo.webp",
     imageSrcs: ["/ai-admin-demo.webp", "/ai-admin-2.webp", "/ai-admin-3.webp"] as string[] | null,
     imagePos: "object-center" },
